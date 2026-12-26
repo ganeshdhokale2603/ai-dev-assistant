@@ -1,0 +1,359 @@
+<div class="page-container">
+
+  <mat-card class="search-card">
+
+    <!-- 1. Primary Brand Icon: Left of the H1 Title -->
+  <div class="header-row">
+  <svg class="brand-icon" [class.is-loading]="loading" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3f51b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="aiSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" class="grad-start" />
+        <stop offset="100%" class="grad-end" />
+      </linearGradient>
+    </defs>
+
+    <!-- Static Terminal Prompt -->
+    <polyline points="4 17 10 11 4 5"></polyline>
+    <line class="cursor-line" x1="12" y1="19" x2="20" y2="19"></line>
+    
+    <!-- Rotating & Color-Shifting AI Sparkle -->
+    <path class="ai-sparkle" d="M18 3l.8 2.2L21 6l-2.2.8L18 9l-.8-2.2L15 6l2.2-.8L18 3z" fill="url(#aiSparkleGrad)" stroke="none"></path>
+  </svg>
+  <h1>AI Developer Assistant</h1>
+</div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Jira Ticket</mat-label>
+
+      <input
+        matInput
+        placeholder="MFS-10102"
+        [(ngModel)]="ticketNumber"
+      />
+    </mat-form-field>
+
+    <button
+        mat-raised-button
+        color="primary"
+        [disabled]="loading || !ticketNumber.trim()"
+        (click)="analyzeTicket()"
+        class="analyze-btn">
+
+        @if (loading) {
+            <mat-spinner
+            diameter="20"
+            class="button-spinner">
+            </mat-spinner>
+
+            <span>Analyzing Ticket...</span>
+        } @else {
+            <span>Analyze</span>
+        }
+
+    </button>
+
+  </mat-card>
+
+  @if (result) {
+    <!-- Ticket Summary -->
+    <app-ticket-summary-card
+        [ticket]="result.ticket"
+        [resolution]="result.ticket_resolution"
+        [confidence]="result.confidence_score?.toString()"
+        [recommendedAction]="result.recommended_action">
+    </app-ticket-summary-card>
+
+    <!-- Jira Comment Analysis -->
+    @if (result.jira_comment_analysis) {
+
+    <app-jira-comment-analysis
+        [analysis]="result.jira_comment_analysis">
+    </app-jira-comment-analysis>
+
+    }
+
+    <!-- Root Cause Analysis -->
+    @if (result.root_cause_analysis) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Root Cause Analysis
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-root-cause-analysis
+                    [analysis]="
+                    result.root_cause_analysis">
+                </app-root-cause-analysis>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- Similar Ticket Analysis -->
+    @if (result.similar_tickets) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Similar Ticket Analysis
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-similar-ticket-analysis
+                    [analysis]="
+                    result.similar_tickets">
+                </app-similar-ticket-analysis>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- Resolution -->
+     @if (result.ticket_resolution) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Resolution
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+            <app-resolution-card
+                    [resolution]="result?.ticket_resolution">
+                </app-resolution-card>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- Dependency Analysis Status -->
+    @if (result.dependency_analysis) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Dependency Analysis Status
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-dependency-analysis
+                    [analysis]="
+                        result?.dependency_analysis">
+                </app-dependency-analysis>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+ <!-- Impact Status -->
+   @if (result.impact_analysis) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Impact Status Analysis
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-impact-analysis
+                    [analysis]="
+                    result?.impact_analysis">
+                </app-impact-analysis>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+
+ <!-- GIT Diff Analysis -->
+
+@if (result.git_diff_analysis) {
+    <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        GIT Diff Analysis
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-git-diff-analysis
+                    [analysis]="result.git_diff_analysis">
+                </app-git-diff-analysis>
+            </mat-expansion-panel>
+        </mat-accordion>
+}
+
+ <!-- Story Point Estimate -->
+@if (result.story_point_estimate) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Story Point Estimate
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-story-point-estimate
+                    [estimate]="result.story_point_estimate">
+                </app-story-point-estimate>
+            </mat-expansion-panel>
+        </mat-accordion>
+}
+
+    <!-- Implementation Status -->
+    <mat-accordion>
+        <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                Implementation Status
+            </mat-panel-title>
+            </mat-expansion-panel-header>
+            <pre>
+                {{ result.implementation_status }}
+            </pre>
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <!-- Evidence Viewer -->
+    <mat-accordion>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Evidence Found
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+                <app-evidence-viewer
+                [evidence]="result?.evidence_list">
+                </app-evidence-viewer>
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <!-- Codebase Knowledge -->
+    @if (result.codebase_knowledge) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Codebase Knowledge
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                    <app-codebase-knowledge
+                        [knowledge]="result.codebase_knowledge">
+                    </app-codebase-knowledge>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- Patch Suggestions -->
+    @if (result.patch_suggestions) {
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Patch Suggestions
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                    <app-patch-suggestions
+                        [patch]="result.patch_suggestions">
+                    </app-patch-suggestions>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+    
+    <!-- Gap Analysis -->
+
+    <mat-accordion>
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                Gap Analysis
+            </mat-panel-title>
+            </mat-expansion-panel-header>
+            <pre>
+                {{ result.gap_analysis }}
+            </pre>
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <!-- QA Summary -->
+
+    @if (result.qa_summary) {
+
+   <mat-accordion>
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                QA Summary
+            </mat-panel-title>
+            </mat-expansion-panel-header>
+            <app-qa-summary
+                [qaSummary]="result.qa_summary">
+            </app-qa-summary>
+        </mat-expansion-panel>
+    </mat-accordion>
+}
+
+
+<!-- Regression Analysis -->
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+            Regression Analysis
+            </mat-panel-title>
+        </mat-expansion-panel-header>
+        <app-regression-summary
+        [summary]="result?.regression_summary">
+        </app-regression-summary>
+    </mat-expansion-panel>
+
+    <!-- Work Item Comment -->
+
+     @if (result.work_item_comment) {
+    <mat-accordion>
+        <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Work Item Comment
+                </mat-panel-title>
+                </mat-expansion-panel-header>
+                <app-work-item-comment
+                    [comment]="result.work_item_comment">
+                </app-work-item-comment>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- PR Information -->
+
+   @if (result.pr_description) {
+        <mat-accordion>
+            <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                Pull Request
+                </mat-panel-title>
+                
+            </mat-expansion-panel-header>
+            <button
+                    mat-raised-button
+                    color="primary"
+                    (click)="$event.stopPropagation(); copyPR()">
+                    Copy
+                </button>
+            <pre>
+                    {{ result.pr_description }}
+            </pre>
+            </mat-expansion-panel>
+        </mat-accordion>
+    }
+
+    <!-- Review Report -->
+    <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+
+                    <mat-panel-title>
+                        Review Report
+                    </mat-panel-title>
+
+                    </mat-expansion-panel-header>
+
+                    <pre>
+                        {{ result.review_report }}
+                    </pre>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+    }
+
+</div>

@@ -1,0 +1,306 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+.page-container {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: 32px 0 64px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Search section */
+
+.search-card {
+  padding: 28px;
+  border-radius: 16px;
+  background: #ffffff;
+
+  box-shadow: 0 4px 20px rgba(30, 50, 90, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #253858;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    height: 44px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+}
+
+/* Result cards */
+
+.result-card {
+  padding: 24px;
+  border-radius: 14px;
+  background: #ffffff;
+
+  box-shadow: 0 3px 16px rgba(30, 50, 90, 0.05);
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+/* Accordion container */
+
+mat-accordion {
+  display: block;
+  width: 100%;
+}
+
+/* Angular Material expansion panels */
+
+mat-expansion-panel {
+  margin-bottom: 14px !important;
+  border-radius: 12px !important;
+
+  background: #ffffff;
+
+  box-shadow: 0 3px 14px rgba(30, 50, 90, 0.06) !important;
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+mat-expansion-panel:hover {
+  box-shadow: 0 6px 22px rgba(30, 50, 90, 0.11) !important;
+}
+
+mat-expansion-panel-header {
+  min-height: 58px;
+  padding: 0 22px;
+
+  font-weight: 600;
+}
+
+mat-panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #253858;
+}
+
+/* Text output */
+
+pre {
+  margin: 0;
+  padding: 16px;
+
+  background: #f8fafc;
+  border: 1px solid #e8edf4;
+  border-radius: 8px;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+
+  max-height: 500px;
+  overflow: auto;
+}
+
+/* Loading spinner */
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+}
+
+/* Entrance animation */
+
+.page-container > :not(.search-card) {
+  animation: fadeInUp 350ms ease-out both;
+}
+
+.analyze-btn {
+  width: 100%;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  border-radius: 8px;
+
+  transition:
+    background-color 200ms ease,
+    opacity 200ms ease;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.button-spinner {
+  display: inline-flex;
+
+  ::ng-deep circle {
+    stroke: #ffffff !important;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .page-container {
+    width: calc(100% - 24px);
+    padding: 16px 0 32px;
+    gap: 14px;
+  }
+
+  .search-card,
+  .result-card {
+    padding: 16px;
+  }
+
+  .search-card h1 {
+    font-size: 22px;
+  }
+
+  mat-expansion-panel-header {
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-container > :not(.search-card) {
+    animation: none;
+  }
+
+  mat-expansion-panel {
+    transition: none;
+  }
+}
+
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header-row h1 {
+  margin: 0;
+}
+
+/* Rotate & pulse the sparkle */
+.ai-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkle-spin 8s linear infinite;
+}
+
+/* Smooth Indigo -> Violet -> Cyan gradient shift */
+.grad-start {
+  stop-color: #3f51b5; /* Indigo */
+  animation: shift-start 6s ease-in-out infinite alternate;
+}
+
+.grad-end {
+  stop-color: #8b5cf6; /* Violet */
+  animation: shift-end 6s ease-in-out infinite alternate;
+}
+
+/* Faster spin & color cycle while analyzing a ticket */
+.brand-icon.is-loading .ai-sparkle {
+  animation: sparkle-spin 1.2s ease-in-out infinite;
+}
+
+.brand-icon.is-loading .grad-start {
+  animation-duration: 1.5s;
+}
+
+.brand-icon.is-loading .grad-end {
+  animation-duration: 1.5s;
+}
+
+.brand-icon.is-loading .cursor-line {
+  animation: cursor-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes sparkle-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.18);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes shift-start {
+  0% {
+    stop-color: #3f51b5; /* Material Indigo */
+  }
+  50% {
+    stop-color: #7c3aed; /* Vibrant Violet */
+  }
+  100% {
+    stop-color: #06b6d4; /* Electric Cyan */
+  }
+}
+
+@keyframes shift-end {
+  0% {
+    stop-color: #8b5cf6; /* Violet */
+  }
+  50% {
+    stop-color: #06b6d4; /* Cyan */
+  }
+  100% {
+    stop-color: #3f51b5; /* Material Indigo */
+  }
+}
+
+@keyframes cursor-blink {
+  to {
+    opacity: 0;
+  }
+}

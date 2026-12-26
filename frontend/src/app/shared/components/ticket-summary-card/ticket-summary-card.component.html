@@ -1,0 +1,45 @@
+<mat-card class="summary-card">
+
+  <h2>Ticket Summary</h2>
+
+  <div class="summary-grid">
+
+    <div class="label">
+      Ticket
+    </div>
+
+    <div class="value">
+      {{ ticket }}
+    </div>
+
+    <div class="label">
+      Resolution
+    </div>
+
+    <div class="value">
+      <mat-chip-set>
+        <mat-chip class="resolution-chip">
+          {{ displayResolution }}
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+
+    <div class="label">
+      Confidence
+    </div>
+
+    <div class="value">
+      {{ confidence }}
+    </div>
+
+    <div class="label">
+      Recommended Action
+    </div>
+
+    <div class="value">
+      {{ recommendedAction }}
+    </div>
+
+  </div>
+
+</mat-card>

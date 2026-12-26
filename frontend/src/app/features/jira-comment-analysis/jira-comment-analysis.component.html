@@ -1,0 +1,33 @@
+<mat-accordion>
+
+  <mat-expansion-panel>
+
+    <mat-expansion-panel-header>
+
+      <mat-panel-title>
+
+        Jira Comment Analysis
+
+      </mat-panel-title>
+
+    </mat-expansion-panel-header>
+    <div class="section-header">
+
+        <button
+            mat-raised-button
+            color="primary"
+            (click)="copy()">
+
+            Copy
+
+        </button>
+
+    </div>
+
+    <pre>
+        {{ analysis }}
+    </pre>
+
+  </mat-expansion-panel>
+
+</mat-accordion>

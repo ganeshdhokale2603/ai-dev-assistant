@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f4f6fb;
+  color: #243047;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.mat-expansion-panel-body {
+  padding: 8px 22px 22px !important;
+}
+
+.mat-expansion-panel-header.mat-expanded {
+  background: #f8faff;
+}
+
+.mat-expansion-panel-header:hover {
+  background: #f8faff !important;
+}
+
+.mat-expansion-indicator {
+  transition: transform 200ms ease;
+}
